@@ -10,7 +10,7 @@ $('tema').onclick = () => {
 };
 document.querySelectorAll('[data-cerrar]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
-function avisar(m){ document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('aviso').textContent = m; $('aviso').hidden = !m; }
+function avisar(m){ document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('aviso').textContent = m; $('aviso').hidden = !m; clearTimeout(avisar.t); avisar.t = setTimeout(() => $('aviso').hidden = true, 9000); }
 function crear(tag, clase, texto){ const e = document.createElement(tag); e.className = clase; if (texto) e.textContent = texto; return e; }
 function boton(texto, clase, accion){ const b = crear('button', 'btn ' + clase, texto); b.onclick = accion; return b; }
 function confirmar(texto, accion){
@@ -148,12 +148,12 @@ function pintarUsuarios({ usuarios }){
   }));
 }
 $('nuevo-u').onclick = () => { $('f-usr').reset(); $('d-usr').showModal(); };
-$('f-usr').onsubmit = async e => {
+$('f-usr').onsubmit = e => {
   e.preventDefault();
-  try {
-    pintarUsuarios(await funcion({ accion: 'crear', ...Object.fromEntries(new FormData(e.target)) }));
-    avisar('Usuario creado.');
-  } catch (err) { avisar(err.message); }
+  const datos = Object.fromEntries(new FormData(e.target));
+  confirmar(`¿Agregar a ${datos.nombre} (${datos.username}) con rol ${datos.rol}?`, async () => {
+    pintarUsuarios(await funcion({ accion: 'crear', ...datos })); avisar('Usuario creado.');
+  });
 };
 $('f-edit').onsubmit = e => {
   e.preventDefault();

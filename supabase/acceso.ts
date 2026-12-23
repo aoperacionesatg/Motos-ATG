@@ -23,7 +23,7 @@ async function crear(nombre: string, username: string, rol: string, clave: strin
   const res = await db.from("perfiles").insert({ id: data.user.id, nombre, username, rol, clave: await hash(clave) });
   if (res.error) {
     await db.auth.admin.deleteUser(data.user.id);
-    throw new Error("Ese usuario ya existe o faltan datos.");
+    throw new Error(res.error.code === "23505" ? "Ese username ya existe." : res.error.message);
   }
 }
 
@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
       if (p?.username === MAESTRO) username = MAESTRO;
       if (!nombre || !username) return reply({ error: "Complete los datos." }, 400);
       const res = await db.from("perfiles").update({ nombre, username }).eq("id", b.id);
-      if (res.error) return reply({ error: "Ese usuario ya existe." }, 400);
+      if (res.error) return reply({ error: res.error.code === "23505" ? "Ese username ya existe." : res.error.message }, 400);
     }
     if (b.accion === "borrar") {
       const { data: p } = await db.from("perfiles").select("username").eq("id", b.id).single();
