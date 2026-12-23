@@ -64,6 +64,15 @@ Deno.serve(async (req) => {
     if (b.accion === "clave") {
       await db.from("perfiles").update({ clave: await hash(String(b.clave)), fallos: 0, bloqueado_hasta: null }).eq("id", b.id);
     }
+    if (b.accion === "editar") {
+      const nombre = String(b.nombre).trim();
+      let username = String(b.username).trim();
+      const { data: p } = await db.from("perfiles").select("username").eq("id", b.id).single();
+      if (p?.username === MAESTRO) username = MAESTRO;
+      if (!nombre || !username) return reply({ error: "Complete los datos." }, 400);
+      const res = await db.from("perfiles").update({ nombre, username }).eq("id", b.id);
+      if (res.error) return reply({ error: "Ese usuario ya existe." }, 400);
+    }
     if (b.accion === "borrar") {
       const { data: p } = await db.from("perfiles").select("username").eq("id", b.id).single();
       if (b.id === yo.id || p?.username === MAESTRO) return reply({ error: "No se puede eliminar." }, 400);

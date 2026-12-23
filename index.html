@@ -10,7 +10,8 @@
 <header>
   <strong class="marca"><img src="Logo_atg.png" alt="Logo ATG" onerror="this.remove()"></strong>
   <nav>
-    <button class="btn" id="modo" hidden>Modo usuario</button>
+    <button class="btn" id="ver-admin" hidden>Administrador</button>
+    <button class="btn" id="ver-vista" hidden>Usuario</button>
     <button class="btn" id="tema" aria-label="Cambiar tema">◐</button>
     <button class="btn" id="salir" hidden>Salir</button>
   </nav>
@@ -23,24 +24,17 @@
     <label>Contraseña<input name="clave" type="password" required></label>
     <button class="btn primary">Entrar</button>
   </form>
-    <section id="admin" hidden>
-    <div class="row between">
-      <h1>Administrar</h1>
-      <div class="row">
-        <button class="btn primary" id="nuevo-v">+ Vehículo</button>
-        <button class="btn" id="nuevo-u">+ Usuario</button>
-      </div>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Secciones de administración">
-      <button class="btn tab activa" type="button" data-tab="vehiculos" aria-selected="true">Vehículos</button>
-      <button class="btn tab" type="button" data-tab="usuarios" aria-selected="false">Usuarios</button>
-    </div>
-    <div id="sec-vehiculos">
-      <div class="grid" id="lista-admin"></div>
-    </div>
-    <div id="sec-usuarios" hidden>
-      <div id="usuarios"></div>
-    </div>
+  <section id="admin" hidden>
+    <div class="row between"><h1>Administrar</h1><div class="row">
+      <button class="btn primary" id="nuevo-v">Agregar vehículo</button>
+      <button class="btn" id="nuevo-u">Agregar usuario</button></div></div>
+    <div class="grid" id="lista-admin"></div>
+    <h1>Usuarios</h1><div id="usuarios"></div>
+  </section>
+  <section id="vista" hidden>
+    <h1>Vehículos</h1>
+    <input id="buscar" type="search" placeholder="Buscar placa o nombre" aria-label="Buscar">
+    <div class="grid" id="lista"></div>
   </section>
 </main>
 
@@ -53,11 +47,15 @@
   <div class="row"><button class="btn primary">Guardar</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
 </form></dialog>
 <dialog id="d-usr"><form id="f-usr"><h2>Agregar usuario</h2>
-  <dialog id="d-usr"><form id="f-usr"><h2 id="tit-usr">Agregar usuario</h2>
-  <label>Nombre<input name="nombre" required maxlength="80"></label>
-  <label>Username<input name="username" required maxlength="50" autocapitalize="none"></label>
+  <label>Nombre<input name="nombre" required></label>
+  <label>Username<input name="username" required autocapitalize="none"></label>
   <label>Rol<select name="rol"><option value="usuario">Usuario</option><option value="maestro">Maestro</option></select></label>
-  <label id="lbl-clave-usr">Contraseña (mínimo 4)<input name="clave" minlength="4"></label>
+  <label>Contraseña (mínimo 4)<input name="clave" required minlength="4"></label>
+  <div class="row"><button class="btn primary">Crear</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-edit"><form id="f-edit"><h2>Editar usuario</h2>
+  <label>Nombre<input name="nombre" required></label>
+  <label>Username<input name="username" required autocapitalize="none"></label>
   <div class="row"><button class="btn primary">Guardar</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
 </form></dialog>
 <dialog id="d-clave"><form id="f-clave"><h2>Nueva contraseña</h2>
