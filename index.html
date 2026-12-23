@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flota ATG</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Urbanist:wght@500;600;700&family=Saira+Condensed:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <strong class="marca"><img src="Logo_atg.png" alt="Logo ATG" onerror="this.remove()"></strong>
+  <nav>
+    <button class="btn" id="modo" hidden>Modo usuario</button>
+    <button class="btn" id="tema" aria-label="Cambiar tema">◐</button>
+    <button class="btn" id="salir" hidden>Salir</button>
+  </nav>
+</header>
+<main>
+  <p class="aviso" id="aviso" role="status" hidden></p>
+  <form class="panel login" id="login" hidden>
+    <h1>Iniciar sesión</h1>
+    <label>Usuario<input name="username" required autocapitalize="none"></label>
+    <label>Contraseña<input name="clave" type="password" required></label>
+    <button class="btn primary">Entrar</button>
+  </form>
+  <section id="admin" hidden>
+    <div class="row between"><h1>Administrar</h1><div class="row">
+      <button class="btn primary" id="nuevo-v">Agregar vehículo</button>
+      <button class="btn" id="nuevo-u">Agregar usuario</button></div></div>
+    <div class="grid" id="lista-admin"></div>
+    <h1>Usuarios</h1><div id="usuarios"></div>
+  </section>
+  <section id="vista" hidden>
+    <h1>Vehículos</h1>
+    <input id="buscar" type="search" placeholder="Buscar placa o nombre" aria-label="Buscar">
+    <div class="grid" id="lista"></div>
+  </section>
+</main>
+
+<dialog id="d-veh"><form id="f-veh"><h2>Vehículo</h2>
+  <label>Nombre<input name="nombre" required maxlength="60"></label>
+  <label>Tipo<select name="tipo"><option>Motocicleta</option><option>Automóvil</option><option>Pick-up</option><option>Camión</option><option>Panel</option><option>Otro</option></select></label>
+  <label>Placa<input name="placa" required maxlength="12"></label>
+  <label>Imagen de los papeles<input type="file" name="papeles" accept="image/jpeg,image/png,image/webp"></label>
+  <label>Foto de portada<input type="file" name="portada" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="row"><button class="btn primary">Guardar</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-usr"><form id="f-usr"><h2>Agregar usuario</h2>
+  <label>Nombre<input name="nombre" required></label>
+  <label>Username<input name="username" required autocapitalize="none"></label>
+  <label>Rol<select name="rol"><option value="usuario">Usuario</option><option value="maestro">Maestro</option></select></label>
+  <label>Contraseña (mínimo 4)<input name="clave" required minlength="4"></label>
+  <div class="row"><button class="btn primary">Crear</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-clave"><form id="f-clave"><h2>Nueva contraseña</h2>
+  <label>Mínimo 4 caracteres<input name="clave" required minlength="4"></label>
+  <div class="row"><button class="btn primary">Guardar</button><button class="btn" type="button" data-cerrar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-ok"><h2>Confirmar</h2><p id="texto-ok"></p>
+  <div class="row"><button class="btn primary" id="si">Confirmar</button><button class="btn" data-cerrar>Regresar</button></div>
+</dialog>
+<dialog id="papeles" class="visor">
+  <div class="barra"><button class="btn" id="menos" aria-label="Alejar">−</button><button class="btn" id="mas" aria-label="Acercar">+</button><button class="btn primary" data-cerrar>Cerrar</button></div>
+  <div class="lienzo"><img alt="Papeles del vehículo"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
