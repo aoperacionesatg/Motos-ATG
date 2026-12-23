@@ -1,6 +1,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let yo, editando, usuarioId, vehiculos = [];
+let editandoUsuario = null;
 
 const tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = tema;
@@ -126,11 +127,29 @@ $('f-veh').onsubmit = e => {
   });
 };
 
+function formUsuario(u = null){
+  editandoUsuario = u;
+  const f = $('f-usr');
+  f.reset();
+  $('tit-usr').textContent = u ? 'Editar usuario' : 'Agregar usuario';
+  f.elements.clave.required = !u;
+  $('lbl-clave-usr').hidden = Boolean(u);
+  if (u) {
+    f.elements.nombre.value = u.nombre || '';
+    f.elements.username.value = u.username || '';
+    f.elements.rol.value = u.rol || 'usuario';
+  }
+  $('d-usr').showModal();
+}
+
 function pintarUsuarios({ usuarios }){
   $('usuarios').replaceChildren(...usuarios.map(u => {
     const d = crear('div', 'panel user'), fila = crear('div', 'row');
     d.append(crear('span', '', `${u.nombre} (${u.username}), ${u.rol}`), fila);
-    fila.append(boton('Editar contraseña', '', () => { usuarioId = u; $('f-clave').reset(); $('d-clave').showModal(); }));
+    fila.append(
+      boton('Editar', '', () => formUsuario(u)),
+      boton('Contraseña', '', () => { usuarioId = u; $('f-clave').reset(); $('d-clave').showModal(); })
+    );
     if (u.id !== yo.id && u.username !== 'Operaciones ATG') fila.append(boton('Eliminar', 'danger', () =>
       confirmar(`¿Eliminar a ${u.username}?`, async () => {
         pintarUsuarios(await funcion({ accion: 'borrar', id: u.id })); avisar('Usuario eliminado.');
@@ -138,14 +157,20 @@ function pintarUsuarios({ usuarios }){
     return d;
   }));
 }
-$('nuevo-u').onclick = () => { $('f-usr').reset(); $('d-usr').showModal(); };
+
+$('nuevo-u').onclick = () => formUsuario(null);
 $('f-usr').onsubmit = async e => {
   e.preventDefault();
+  const datos = Object.fromEntries(new FormData(e.target));
   try {
-    pintarUsuarios(await funcion({ accion: 'crear', ...Object.fromEntries(new FormData(e.target)) }));
-    avisar('Usuario creado.');
+    const payload = editandoUsuario
+      ? { accion: 'editar', id: editandoUsuario.id, nombre: datos.nombre.trim(), username: datos.username.trim(), rol: datos.rol }
+      : { accion: 'crear', ...datos };
+    pintarUsuarios(await funcion(payload));
+    avisar(editandoUsuario ? 'Usuario actualizado.' : 'Usuario creado.');
   } catch (err) { avisar(err.message); }
 };
+
 $('f-clave').onsubmit = e => {
   e.preventDefault();
   const clave = e.target.elements.clave.value;

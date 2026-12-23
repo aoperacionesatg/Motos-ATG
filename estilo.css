@@ -85,3 +85,12 @@ header strong.marca{background:none;color:var(--ink);animation:none}
 .barra .btn{min-width:52px;font-size:1.2rem}
 .lienzo{flex:1;overflow:auto;touch-action:pan-x pan-y}
 .visor .lienzo img{display:block;width:100%;max-width:none;margin:0}
+
+.tabs{margin:14px 0 4px}
+.tabs .tab{flex:1 1 140px;min-height:46px}
+.tabs .tab.activa{border:0;color:#fff;background:linear-gradient(120deg,#2456e6,#8b2fd6,#d9366b,#2456e6);background-size:300% 100%;animation:flujo 6s linear infinite}
+@media (max-width:600px){
+  .user .row{width:100%}
+  .user .row .btn{flex:1 1 auto}
+}
+
