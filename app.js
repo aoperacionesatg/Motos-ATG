@@ -1,7 +1,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let yo, editando, usuarioId, vehiculos = [];
-let editandoUsuario = null;
+let yo, editando, editandoUsuario, usuarioId, vehiculos = [];
+
 
 const tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = tema;
